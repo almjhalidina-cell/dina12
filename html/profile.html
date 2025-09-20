@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - مكتب بن ذياب</title>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.rtl.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Toast Notification -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #f8f1f1;
+            --accent-color: #d4ac0d;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        
+        .profile-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .profile-body {
+            padding: 2rem;
+        }
+        
+        .profile-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-info label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-info p {
+            background: #f8f9fa;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- تضمين الهيدر من الصفحة الرئيسية -->
+    
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 id="profileName">الملف الشخصي</h2>
+                    </div>
+                    
+                    <div class="profile-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="profile-info">
+                                    <label><i class="fas fa-user"></i> الاسم الأول</label>
+                                    <p id="profileFirstName"></p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="profile-info">
+                                    <label><i class="fas fa-user"></i> الاسم الأخير</label>
+                                    <p id="profileLastName"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                            <p id="profileEmail"></p>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                            <p id="profilePhone"></p>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <label><i class="fas fa-calendar"></i> تاريخ الإنشاء</label>
+                            <p id="profileCreatedAt"></p>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> تعديل الملف الشخصي
+                            </button>
+                            <button class="btn btn-outline-danger" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // تعبئة بيانات المستخدم
+            $('#profileName').text(`${currentUser.firstName} ${currentUser.lastName}`);
+            $('#profileFirstName').text(currentUser.firstName);
+            $('#profileLastName').text(currentUser.lastName);
+            $('#profileEmail').text(currentUser.email);
+            $('#profilePhone').text(currentUser.phone);
+            $('#profileCreatedAt').text(new Date(currentUser.createdAt).toLocaleDateString('ar-SA'));
+            
+            // تسجيل الخروج
+            $('#logoutBtn').on('click', function() {
+                localStorage.removeItem('currentUser');
+                toastr.success('تم تسجيل الخروج بنجاح', '', {
+                    closeButton: true,
+                    progressBar: true,
+                    timeOut: 2000,
+                    onHidden: function() {
+                        window.location.href = 'index.html';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

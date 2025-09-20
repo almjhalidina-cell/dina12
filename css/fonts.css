@@ -1,0 +1,74 @@
+/* ملف خطوط الموقع */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lateef&display=swap');
+
+/* تعيين الخطوط للعناصر */
+body {
+    font-family: 'Tajawal', sans-serif;
+}
+
+.logo h1,
+.section-title,
+.hero h2,
+.service-content h3,
+.about-text h2,
+.about-text h3,
+.footer-section h3,
+.contact-form h3,
+.faq-question,
+.btn,
+nav ul li a {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+}
+
+/* خط بديل للعناوين الكبيرة */
+.hero h2 {
+    font-family: 'Lateef', serif;
+    font-weight: normal;
+    font-size: 2.8rem;
+}
+
+/* تحسين قابلية القراءة للفقرات */
+.hero p,
+.service-content p,
+.about-text p,
+.faq-answer,
+.contact-item p {
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* تحسين حجم الخط للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero p,
+    .service-content p,
+    .about-text p,
+    .faq-answer,
+    .contact-item p {
+        font-size: 1rem;
+    }
+}
+
+/* تخصيص إضافي للخطوط */
+.values-list li {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.contact-item h3 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.footer-bottom {
+    font-size: 0.9rem;
+}

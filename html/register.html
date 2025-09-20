@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - مكتب بن ذياب للسفريات والسياحة</title>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.rtl.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Toast Notification -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #f8f1f1;
+            --accent-color: #d4ac0d;
+            --text-color: #333;
+            --light-color: #fff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-color), #2c7da0);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .register-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .register-header i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .register-header h2 {
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-register:hover {
+            background: #155e75;
+        }
+        
+        .register-footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .invalid-feedback {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+        
+        .password-strength {
+            height: 5px;
+            background: #eee;
+            border-radius: 3px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .strength-meter {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s;
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <i class="fas fa-user-plus"></i>
+                <h2>إنشاء حساب جديد</h2>
+            </div>
+            
+            <form id="registerForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="firstName"><i class="fas fa-user"></i> الاسم الأول</label>
+                            <input type="text" id="firstName" required>
+                            <div class="invalid-feedback" id="firstNameError"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="lastName"><i class="fas fa-user"></i> الاسم الأخير</label>
+                            <input type="text" id="lastName" required>
+                            <div class="invalid-feedback" id="lastNameError"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                    <div class="invalid-feedback" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                    <input type="tel" id="phone" required>
+                    <div class="invalid-feedback" id="phoneError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="password" required minlength="6">
+                    <div class="password-strength">
+                        <div class="strength-meter" id="strengthMeter"></div>
+                    </div>
+                    <div class="invalid-feedback" id="passwordError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
+                    <input type="password" id="confirmPassword" required>
+                    <div class="invalid-feedback" id="confirmPasswordError"></div>
+                </div>
+                
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </button>
+            </form>
+            
+            <div class="register-footer">
+                <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+                <a href="index.html" class="text-decoration-none">
+                    <i class="fas fa-arrow-right"></i> العودة إلى الصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // تهيئة localStorage إذا لم يكن موجوداً
+            if (!localStorage.getItem('users')) {
+                localStorage.setItem('users', JSON.stringify([]));
+            }
+            
+            // التحقق من قوة كلمة المرور
+            $('#password').on('input', function() {
+                const password = $(this).val();
+                const strengthMeter = $('#strengthMeter');
+                
+                // حساب قوة كلمة المرور
+                let strength = 0;
+                if (password.length > 6) strength += 25;
+                if (password.length > 10) strength += 25;
+                if (/[A-Z]/.test(password)) strength += 25;
+                if (/[0-9]/.test(password)) strength += 25;
+                
+                // تحديث مقياس القوة
+                strengthMeter.css('width', strength + '%');
+                
+                // تغيير اللون حسب القوة
+                if (strength < 50) {
+                    strengthMeter.css('background', '#dc3545');
+                } else if (strength < 75) {
+                    strengthMeter.css('background', '#ffc107');
+                } else {
+                    strengthMeter.css('background', '#28a745');
+                }
+            });
+            
+            // التحقق من تطابق كلمة المرور
+            $('#confirmPassword').on('input', function() {
+                const password = $('#password').val();
+                const confirmPassword = $(this).val();
+                
+                if (password !== confirmPassword) {
+                    $('#confirmPasswordError').text('كلمات المرور غير متطابقة').show();
+                    $(this).addClass('is-invalid');
+                } else {
+                    $('#confirmPasswordError').hide();
+                    $(this).removeClass('is-invalid');
+                }
+            });
+            
+            $('#registerForm').on('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                // الحصول على القيم
+                const firstName = $('#firstName').val().trim();
+                const lastName = $('#lastName').val().trim();
+                const email = $('#email').val().trim();
+                const phone = $('#phone').val().trim();
+                const password = $('#password').val();
+                const confirmPassword = $('#confirmPassword').val();
+                
+                // التحقق من الاسم الأول
+                if (!firstName) {
+                    $('#firstNameError').text('يرجى إدخال الاسم الأول').show();
+                    $('#firstName').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#firstNameError').hide();
+                    $('#firstName').removeClass('is-invalid');
+                }
+                
+                // التحقق من الاسم الأخير
+                if (!lastName) {
+                    $('#lastNameError').text('يرجى إدخال الاسم الأخير').show();
+                    $('#lastName').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#lastNameError').hide();
+                    $('#lastName').removeClass('is-invalid');
+                }
+                
+                // التحقق من البريد الإلكتروني
+                if (!email) {
+                    $('#emailError').text('يرجى إدخال البريد الإلكتروني').show();
+                    $('#email').addClass('is-invalid');
+                    isValid = false;
+                } else if (!/\S+@\S+\.\S+/.test(email)) {
+                    $('#emailError').text('صيغة البريد الإلكتروني غير صحيحة').show();
+                    $('#email').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#emailError').hide();
+                    $('#email').removeClass('is-invalid');
+                }
+                
+                // التحقق من رقم الهاتف
+                if (!phone) {
+                    $('#phoneError').text('يرجى إدخال رقم الهاتف').show();
+                    $('#phone').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#phoneError').hide();
+                    $('#phone').removeClass('is-invalid');
+                }
+                
+                // التحقق من كلمة المرور
+                if (!password) {
+                    $('#passwordError').text('يرجى إدخال كلمة المرور').show();
+                    $('#password').addClass('is-invalid');
+                    isValid = false;
+                } else if (password.length < 6) {
+                    $('#passwordError').text('كلمة المرور يجب أن تكون 6 أحرف على الأقل').show();
+                    $('#password').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#passwordError').hide();
+                    $('#password').removeClass('is-invalid');
+                }
+                
+                // التحقق من تطابق كلمة المرور
+                if (password !== confirmPassword) {
+                    $('#confirmPasswordError').text('كلمات المرور غير متطابقة').show();
+                    $('#confirmPassword').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#confirmPasswordError').hide();
+                    $('#confirmPassword').removeClass('is-invalid');
+                }
+                
+                if (!isValid) return;
+                
+                // جلب المستخدمين الحاليين
+                const users = JSON.parse(localStorage.getItem('users'));
+                
+                // التحقق إذا كان البريد الإلكتروني مسجل مسبقاً
+                const existingUser = users.find(user => user.email === email);
+                if (existingUser) {
+                    toastr.error('هذا البريد الإلكتروني مسجل مسبقاً', 'خطأ', {
+                        closeButton: true,
+                        progressBar: true,
+                        timeOut: 3000
+                    });
+                    return;
+                }
+                
+                // إنشاء مستخدم جديد
+                const newUser = {
+                    id: Date.now(),
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    password,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // إضافة المستخدم إلى القائمة
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                toastr.success('تم إنشاء حسابك بنجاح!', 'تهانينا', {
+                    closeButton: true,
+                    progressBar: true,
+                    timeOut: 2000,
+                    onHidden: function() {
+                        window.location.href = 'login.html';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

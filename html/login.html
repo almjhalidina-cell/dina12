@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - مكتب بن ذياب للسفريات والسياحة</title>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.rtl.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Toast Notification -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #f8f1f1;
+            --accent-color: #d4ac0d;
+            --text-color: #333;
+            --light-color: #fff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-color), #2c7da0);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .login-header h2 {
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-login:hover {
+            background: #155e75;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .invalid-feedback {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-user-circle"></i>
+                <h2>تسجيل الدخول</h2>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                    <div class="invalid-feedback" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="password" required>
+                    <div class="invalid-feedback" id="passwordError"></div>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+                <a href="index.html" class="text-decoration-none">
+                    <i class="fas fa-arrow-right"></i> العودة إلى الصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // التحقق من وجود مستخدمين مسجلين
+            if (!localStorage.getItem('users')) {
+                localStorage.setItem('users', JSON.stringify([]));
+            }
+            
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                // الحصول على القيم
+                const email = $('#email').val().trim();
+                const password = $('#password').val();
+                
+                // التحقق من البريد الإلكتروني
+                if (!email) {
+                    $('#emailError').text('يرجى إدخال البريد الإلكتروني').show();
+                    $('#email').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#emailError').hide();
+                    $('#email').removeClass('is-invalid');
+                }
+                
+                // التحقق من كلمة المرور
+                if (!password) {
+                    $('#passwordError').text('يرجى إدخال كلمة المرور').show();
+                    $('#password').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#passwordError').hide();
+                    $('#password').removeClass('is-invalid');
+                }
+                
+                if (!isValid) return;
+                
+                // جلب المستخدمين من localStorage
+                const users = JSON.parse(localStorage.getItem('users'));
+                
+                // البحث عن المستخدم
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    // حفظ حالة تسجيل الدخول
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    
+                    toastr.success('تم تسجيل الدخول بنجاح!', 'مرحباً بعودتك', {
+                        closeButton: true,
+                        progressBar: true,
+                        timeOut: 2000,
+                        onHidden: function() {
+                            window.location.href = 'index.html';
+                        }
+                    });
+                } else {
+                    toastr.error('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'خطأ في التسجيل', {
+                        closeButton: true,
+                        progressBar: true,
+                        timeOut: 3000
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
